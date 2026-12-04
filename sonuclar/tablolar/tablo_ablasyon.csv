@@ -1,0 +1,12 @@
+﻿Konf.,Kod çözücü,Dikkat,Derin den.,Kayıp,Kırıksız eğt.,Dice (ort ± ss),IoU,HD95 (px),p (Holm)
+A0,DeepLabV3,–,–,BCE,–,0.417 ± 0.293,0.306,18.6,—
+A1,V3+ tarzı,–,–,BCE,–,0.407 ± 0.309,0.304,20.3,1.000
+A2,Çok ölçekli füzyon,–,–,BCE,–,0.381 ± 0.322,0.288,17.8,0.921
+A3,Çok ölçekli füzyon,✓,–,BCE,–,0.391 ± 0.305,0.289,38.2,1.000
+A4,Çok ölçekli füzyon,✓,–,Focal+Dice,–,0.484 ± 0.288,0.366,22.0,0.051
+A5,Çok ölçekli füzyon,✓,✓,Focal+Dice,–,0.474 ± 0.306,0.363,26.6,0.051
+A6,Çok ölçekli füzyon,–,✓,Focal+Dice,–,0.493 ± 0.304,0.379,18.0,<0.001
+A7,V3+ tarzı,✓,✓,Focal+Dice,–,0.475 ± 0.305,0.363,26.6,0.036
+A0S,DeepLabV3,–,–,BCE,✓,0.341 ± 0.319,0.254,11.5,0.051
+A5S,Çok ölçekli füzyon,✓,✓,Focal+Dice,✓,0.413 ± 0.336,0.319,30.0,1.000
+A6S,Çok ölçekli füzyon,–,✓,Focal+Dice,✓,0.483 ± 0.304,0.369,17.6,0.003

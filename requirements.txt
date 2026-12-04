@@ -1,0 +1,10 @@
+﻿# GPU (CUDA 12.8) için:  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# Yalnızca CPU için:     pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0
+torchvision==0.26.0
+albumentations==2.0.8
+gradio==6.33.0
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0

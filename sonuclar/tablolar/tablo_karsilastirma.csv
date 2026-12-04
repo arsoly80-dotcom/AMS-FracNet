@@ -1,0 +1,12 @@
+﻿Ölçüt,Makalenin sonucu,Bizim tekrarladığımız sonuç (A0),Geliştirilmiş yöntemin sonucu (A6S)
+Dice (kırık sınıfı),0.8492*,0.4166,0.4832
+IoU (kırık sınıfı),—,0.3064,0.3689
+"IoU (makalede bildirilen, tanımı belirsiz)",0.9386,—,—
+mIoU (arka plan dahil),—,0.6790,0.6834
+Piksel doğruluğu,0.99607,0.99738,0.99750
+HD95 medyan (piksel),—,18.6,17.6
+Görüntü düzeyi duyarlılık,—,0.651,0.746
+Görüntü düzeyi özgüllük,—,0.760,0.770
+Görüntü düzeyi AUC,0.9545**,0.740,0.833
+Parametre sayısı,"11,024,188","11,020,337","11,315,894"
+İşlem yükü,39.60 GFLOPs***,9.82 GMAC,16.65 GMAC

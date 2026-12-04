@@ -1,0 +1,5 @@
+﻿Küme,Kırıklı (maskeli),Kırıksız,Kullanım
+Eğitim,574,574,Model eğitimi (kırıksızlar yalnızca S konfigürasyonlarında)
+Doğrulama,82,82,En iyi epok seçimi (kırıksızlar yalnızca S'de)
+Eşik seçimi,(doğrulama kümesi),100,Görüntü düzeyi karar eşiği (Youden)
+Test,63,500,Yalnızca nihai değerlendirme

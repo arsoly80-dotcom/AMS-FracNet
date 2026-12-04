@@ -1,0 +1,46 @@
+{
+ "A0": {
+  "alan_px": 671,
+  "maks_olasilik": 0.8774561285972595
+ },
+ "A0S": {
+  "alan_px": 24,
+  "maks_olasilik": 0.7154684662818909
+ },
+ "A1": {
+  "alan_px": 281,
+  "maks_olasilik": 0.7971561551094055
+ },
+ "A2": {
+  "alan_px": 335,
+  "maks_olasilik": 0.7187362909317017
+ },
+ "A3": {
+  "alan_px": 370,
+  "maks_olasilik": 0.9814817905426025
+ },
+ "A4": {
+  "alan_px": 462,
+  "maks_olasilik": 0.9998956918716431
+ },
+ "A5": {
+  "alan_px": 482,
+  "maks_olasilik": 0.9999593496322632
+ },
+ "A5S": {
+  "alan_px": 264,
+  "maks_olasilik": 0.9692014455795288
+ },
+ "A6": {
+  "alan_px": 655,
+  "maks_olasilik": 0.9999947547912598
+ },
+ "A6S": {
+  "alan_px": 316,
+  "maks_olasilik": 0.9984732270240784
+ },
+ "A7": {
+  "alan_px": 291,
+  "maks_olasilik": 0.9999704360961914
+ }
+}

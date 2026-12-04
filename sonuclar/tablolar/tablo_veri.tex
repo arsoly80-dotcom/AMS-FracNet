@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{FracAtlas veri kümesinin bölümlenmesi. Kırıklı görüntüler için resmi bölme kullanılmıştır; kırıksız görüntüler sabit tohumla rastgele ve birbiriyle örtüşmeyecek şekilde seçilmiştir.}
+\label{tab:veri}
+\small
+\begin{tabular}{llll}
+\toprule
+Küme & Kırıklı (maskeli) & Kırıksız & Kullanım \\
+\midrule
+Eğitim & 574 & 574 & Model eğitimi (kırıksızlar yalnızca S konfigürasyonlarında) \\
+Doğrulama & 82 & 82 & En iyi epok seçimi (kırıksızlar yalnızca S'de) \\
+Eşik seçimi & (doğrulama kümesi) & 100 & Görüntü düzeyi karar eşiği (Youden) \\
+Test & 63 & 500 & Yalnızca nihai değerlendirme \\
+\bottomrule
+\end{tabular}
+\end{table}
