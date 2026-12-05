@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison of the baseline paper (Turk et al., 2024; DeepLabV3+MobileNetV3), our reproduction and the improved method. Our values were computed on the 63 official test images with the same definitions. * The paper does not state whether this is a validation or test value. ** The paper does not state at which level AUC was computed. *** Input size and counting method are not stated; our values are multiply-accumulate operations (MAC) for a 512$\times$512 input.}
+\label{tab:karsilastirma}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Metric & Result reported in the paper & Our reproduction (A0) & Improved method (A6S) \\
+\midrule
+Dice (fracture class) & 0.8492* & 0.4166 & 0.4832 \\
+IoU (fracture class) & — & 0.3064 & 0.3689 \\
+IoU (as reported, definition unclear) & 0.9386 & — & — \\
+mIoU (incl. background) & — & 0.6790 & 0.6834 \\
+Pixel accuracy & 0.99607 & 0.99738 & 0.99750 \\
+HD95 median (pixels) & — & 18.6 & 17.6 \\
+Image-level sensitivity & — & 0.651 & 0.746 \\
+Image-level specificity & — & 0.760 & 0.770 \\
+Image-level AUC & 0.9545** & 0.740 & 0.833 \\
+Parameters & 11,024,188 & 11,020,337 & 11,315,894 \\
+Compute & 39.60 GFLOPs*** & 9.82 GMAC & 16.65 GMAC \\
+\bottomrule
+\end{tabular}
+\end{table*}

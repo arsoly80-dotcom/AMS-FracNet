@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation study: segmentation results on the 63 test images. p values come from two-sided Wilcoxon signed-rank tests against A0 on per-image Dice, with Holm correction. HD95 is the median over images with a non-empty prediction.}
+\label{tab:ablasyon}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccccc}
+\toprule
+Config. & Decoder & Attention & Deep sup. & Loss & Non-fracture & Dice (mean $\pm$ sd) & IoU & HD95 (px) & p (Holm) \\
+\midrule
+A0 & DeepLabV3 & – & – & BCE & – & 0.417 $\pm$ 0.293 & 0.306 & 18.6 & — \\
+A1 & V3+ style & – & – & BCE & – & 0.407 $\pm$ 0.309 & 0.304 & 20.3 & 1.000 \\
+A2 & Multi-scale fusion & – & – & BCE & – & 0.381 $\pm$ 0.322 & 0.288 & 17.8 & 0.921 \\
+A3 & Multi-scale fusion & $\checkmark$ & – & BCE & – & 0.391 $\pm$ 0.305 & 0.289 & 38.2 & 1.000 \\
+A4 & Multi-scale fusion & $\checkmark$ & – & Focal+Dice & – & 0.484 $\pm$ 0.288 & 0.366 & 22.0 & 0.051 \\
+A5 & Multi-scale fusion & $\checkmark$ & $\checkmark$ & Focal+Dice & – & 0.474 $\pm$ 0.306 & 0.363 & 26.6 & 0.051 \\
+A6 & Multi-scale fusion & – & $\checkmark$ & Focal+Dice & – & 0.493 $\pm$ 0.304 & 0.379 & 18.0 & $<$0.001 \\
+A7 & V3+ style & $\checkmark$ & $\checkmark$ & Focal+Dice & – & 0.475 $\pm$ 0.305 & 0.363 & 26.6 & 0.036 \\
+A0S & DeepLabV3 & – & – & BCE & $\checkmark$ & 0.341 $\pm$ 0.319 & 0.254 & 11.5 & 0.051 \\
+A5S & Multi-scale fusion & $\checkmark$ & $\checkmark$ & Focal+Dice & $\checkmark$ & 0.413 $\pm$ 0.336 & 0.319 & 30.0 & 1.000 \\
+A6S & Multi-scale fusion & – & $\checkmark$ & Focal+Dice & $\checkmark$ & 0.483 $\pm$ 0.304 & 0.369 & 17.6 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table*}

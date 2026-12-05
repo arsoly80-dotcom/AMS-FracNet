@@ -1,8 +1,9 @@
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Temel makale (Turk vd., 2024; DeepLabV3+MobileNetV3) ile tekrarımız ve geliştirilmiş yöntemin karşılaştırılması. Bizim değerlerimiz 63 resmi test görüntüsünde aynı tanımlarla hesaplanmıştır. * Makalede doğrulama mı test mi olduğu belirtilmemiştir. ** Makalede AUC'nin hangi düzeyde hesaplandığı belirtilmemiştir. *** Girdi boyutu ve sayım yöntemi belirtilmemiştir; bizim değerlerimiz 512$\times$512 girdide çarp-topla (MAC) sayısıdır.}
 \label{tab:karsilastirma}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \toprule
 Ölçüt & Makalenin sonucu & Bizim tekrarladığımız sonuç (A0) & Geliştirilmiş yöntemin sonucu (A6S) \\
@@ -20,4 +21,4 @@ Parametre sayısı & 11,024,188 & 11,020,337 & 11,315,894 \\
 İşlem yükü & 39.60 GFLOPs*** & 9.82 GMAC & 16.65 GMAC \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}

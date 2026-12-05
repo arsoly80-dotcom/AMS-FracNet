@@ -1,4 +1,4 @@
-"""Makale için şekilleri üretir (../sonuclar/sekiller altında PNG 300 dpi + PDF).
+﻿"""Makale için şekilleri üretir (../sonuclar/sekiller altında PNG 300 dpi + PDF).
 
 Girdi: ../model/*_log.csv, ../sonuclar/test_ozet.csv, ../sonuclar/goruntu_bazli_dice.csv,
        ../sonuclar/esikler.json ve eğitilmiş ağırlıklar (ROC ve örnek tahminler için).
@@ -245,8 +245,41 @@ def sekil_ornekler(b, t):
     kaydet(fig, "sekil_ornek_tahminler")
 
 
+# ---------- Veri seti dağılımı ----------
+def sekil_veri():
+    b = d.bolme(d.VERI)
+    bolgeler = [("hand", "El"), ("leg", "Bacak"), ("hip", "Kalça"), ("shoulder", "Omuz")]
+    kumeler = [("egitim", "Eğitim (574)", "#257de0"), ("dogrulama", "Doğrulama (82)", "#f47230"),
+               ("test", "Test (63)", "#00b894")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(CIFT, 2.4))
+    w = 0.26
+    for j, (k, et, r) in enumerate(kumeler):
+        sayi = [sum(bk in b["bolge"][n] for n in b[k]) for bk, _ in bolgeler]
+        a1.bar(np.arange(4) + (j - 1) * w, sayi, w, color=r, edgecolor="white", linewidth=1.5, label=et)
+        for i, s in enumerate(sayi):
+            a1.text(i + (j - 1) * w, s + 4, str(s), ha="center", fontsize=5.5, color=METIN)
+    a1.set_xticks(range(4), [t for _, t in bolgeler]); a1.set_ylabel("Kırıklı görüntü sayısı")
+    a1.set_title("(a) Anatomik bölgeye göre", loc="left", fontsize=7.5)
+    a1.legend(fontsize=6.5); a1.grid(axis="x", visible=False)
+    alanlar = []
+    for n in b["egitim"] + b["dogrulama"] + b["test"]:
+        m = np.array(Image.open(d.VERI / "maske" / f"{n}.png")) > 127
+        alanlar.append(m.mean() * 100)
+    alanlar = np.array(alanlar)
+    a2.hist(alanlar, bins=np.logspace(np.log10(max(alanlar.min(), 1e-3)), np.log10(alanlar.max()), 30),
+            color=GRI, edgecolor="white", linewidth=1)
+    a2.set_xscale("log"); a2.set_xlabel("Kırık alanı (görüntünün %'si, 512×512, log ölçek)")
+    a2.set_ylabel("Görüntü sayısı")
+    a2.axvline(np.median(alanlar), color=RENK["A0"], lw=1.5, ls="--")
+    a2.text(np.median(alanlar) * 1.1, a2.get_ylim()[1] * 0.9, f"medyan %{np.median(alanlar):.2f}", fontsize=6.5,
+            color=METIN)
+    a2.set_title(f"(b) Kırık alanı dağılımı (n={len(alanlar)})", loc="left", fontsize=7.5)
+    kaydet(fig, "sekil_veri")
+
+
 def main():
     CIKTI.mkdir(parents=True, exist_ok=True)
+    sekil_veri()
     sekil_egriler(); sekil_ablasyon(); sekil_hiz(); sekil_altgrup(); sekil_eslesik()
     b = d.bolme(d.VERI)
     t = tahminler(sorted(b["test"]), sorted(b["saglam_test"]), ["A0", "A6", "A0S", "A6S"])

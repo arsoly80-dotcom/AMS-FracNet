@@ -90,8 +90,11 @@ CPU kullanılacaksa sondaki adresi `https://download.pytorch.org/whl/cpu` ile de
 4. Şekilleri ve tabloları üretin:
    ```
    python sekiller.py
+   python mimari_sekli.py
    python tablolar.py
+   python ingilizce_uret.py
    ```
+   Son komut, İngilizce makale için aynı şekil ve tabloları `sonuclar/sekiller_en` ve `sonuclar/tablolar_en` klasörlerine üretir.
 
 Kullandığımız veri bölmesi `kod/veri/bolme.json` dosyasındadır. Eğitim günlükleri `model/*_log.csv` dosyalarındadır.
 
@@ -105,6 +108,8 @@ Kullandığımız veri bölmesi `kod/veri/bolme.json` dosyasındadır. Eğitim g
 | `kod/egit.py` | Eğitim |
 | `kod/degerlendir.py` | Test ölçütleri, eşik seçimi, Wilcoxon testleri, hız ölçümü |
 | `kod/sekiller.py`, `kod/tablolar.py` | Makale şekilleri ve tabloları |
+| `kod/mimari_sekli.py` | Mimari şeması (A0 ve AMS-FracNet) |
+| `kod/ingilizce_uret.py` | İngilizce makale için şekil ve tablolar |
 | `prototip/app.py` | Gradio prototipi |
 
 ## Kaynaklar

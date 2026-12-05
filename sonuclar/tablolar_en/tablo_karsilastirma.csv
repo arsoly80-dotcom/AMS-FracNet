@@ -1,0 +1,12 @@
+﻿Metric,Result reported in the paper,Our reproduction (A0),Improved method (A6S)
+Dice (fracture class),0.8492*,0.4166,0.4832
+IoU (fracture class),—,0.3064,0.3689
+"IoU (as reported, definition unclear)",0.9386,—,—
+mIoU (incl. background),—,0.6790,0.6834
+Pixel accuracy,0.99607,0.99738,0.99750
+HD95 median (pixels),—,18.6,17.6
+Image-level sensitivity,—,0.651,0.746
+Image-level specificity,—,0.760,0.770
+Image-level AUC,0.9545**,0.740,0.833
+Parameters,"11,024,188","11,020,337","11,315,894"
+Compute,39.60 GFLOPs***,9.82 GMAC,16.65 GMAC

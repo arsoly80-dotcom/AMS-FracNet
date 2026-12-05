@@ -1,4 +1,4 @@
-"""Makale tablolarını üretir (../sonuclar/tablolar altında .csv ve LaTeX booktabs .tex).
+﻿"""Makale tablolarını üretir (../sonuclar/tablolar altında .csv ve LaTeX booktabs .tex).
 
 Tüm sayılar ../sonuclar/test_ozet.csv, istatistik.csv ve bolme.json'dan okunur; elle sayı girilmez.
 Tek istisna: Turk vd. (2024) makalesinden alınan değerler (MAKALE sözlüğü; kaynak: makalenin Tablo 1-2 ve Bölüm 4.3).
@@ -28,18 +28,19 @@ b = json.load(open(KOK / "veri" / "bolme.json"))
 f = lambda k, a, n=3: f"{float(o[k][a]):.{n}f}"  # noqa: E731
 
 
-def yaz(ad, baslik, satirlar, aciklama, etiket, hizalama=None):
+def yaz(ad, baslik, satirlar, aciklama, etiket, hizalama=None, genis=None):
     with open(CIKTI / f"{ad}.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh); w.writerow(baslik); w.writerows(satirlar)
     def esc(s):
-        s = str(s).replace("%", r"\%").replace("_", r"\_").replace("±", r"$\pm$").replace("✓", r"$\checkmark$")
+        s = str(s).replace("%", r"\%").replace("_", r"\_").replace("±", r"$\pm$").replace("✓", r"$\checkmark$").replace("Δ", r"$\Delta$")
         return s.replace("×", r"$\times$").replace("√n", r"$\sqrt{n}$").replace("<0.001", r"$<$0.001")
     hiz = hizalama or "l" + "c" * (len(baslik) - 1)
-    tex = [r"\begin{table*}[t]" if len(baslik) > 5 else r"\begin{table}[t]", r"\centering",
-           rf"\caption{{{esc(aciklama)}}}", rf"\label{{{etiket}}}", r"\small", rf"\begin{{tabular}}{{{hiz}}}", r"\toprule",
+    genis = len(baslik) > 5 if genis is None else genis
+    tex = [r"\begin{table*}[t]" if genis else r"\begin{table}[t]", r"\centering",
+           rf"\caption{{{esc(aciklama)}}}", rf"\label{{{etiket}}}", r"\small", r"\setlength{\tabcolsep}{4pt}", rf"\begin{{tabular}}{{{hiz}}}", r"\toprule",
            " & ".join(esc(x) for x in baslik) + r" \\", r"\midrule"]
     tex += [" & ".join(esc(x) for x in s) + r" \\" for s in satirlar]
-    tex += [r"\bottomrule", r"\end{tabular}", r"\end{table*}" if len(baslik) > 5 else r"\end{table}"]
+    tex += [r"\bottomrule", r"\end{tabular}", r"\end{table*}" if genis else r"\end{table}"]
     open(CIKTI / f"{ad}.tex", "w", encoding="utf-8").write("\n".join(tex) + "\n")
     print("kaydedildi:", ad)
 
@@ -60,7 +61,7 @@ def main():
         ["Test", len(b["test"]), len(b["saglam_test"]), "Yalnızca nihai değerlendirme"],
     ], "FracAtlas veri kümesinin bölümlenmesi. Kırıklı görüntüler için resmi bölme kullanılmıştır; "
        "kırıksız görüntüler sabit tohumla rastgele ve birbiriyle örtüşmeyecek şekilde seçilmiştir.",
-        "tab:veri", "llll")
+        "tab:veri", "llll", genis=True)
 
     # Tablo 2: makale - tekrar - geliştirilmiş
     yaz("tablo_karsilastirma", ["Ölçüt", "Makalenin sonucu", "Bizim tekrarladığımız sonuç (A0)",
@@ -81,7 +82,7 @@ def main():
        "Bizim değerlerimiz 63 resmi test görüntüsünde aynı tanımlarla hesaplanmıştır. "
        "* Makalede doğrulama mı test mi olduğu belirtilmemiştir. ** Makalede AUC'nin hangi düzeyde hesaplandığı "
        "belirtilmemiştir. *** Girdi boyutu ve sayım yöntemi belirtilmemiştir; bizim değerlerimiz 512×512 girdide "
-       "çarp-topla (MAC) sayısıdır.", "tab:karsilastirma", "lccc")
+       "çarp-topla (MAC) sayısıdır.", "tab:karsilastirma", "lccc", genis=True)
 
     # Tablo 3: ablasyon
     sira = ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A0S", "A5S", "A6S"]
@@ -118,11 +119,11 @@ def main():
         "S konfigürasyonları aynı mimariyi kullandığı için ayrıca listelenmemiştir.", "tab:verimlilik")
 
     # Tablo 6: istatistik
-    yaz("tablo_istatistik", ["Konf.", "Ort. Dice farkı (A0'a göre)", "p", "Etki büyüklüğü r", "p (Holm)"],
+    yaz("tablo_istatistik", ["Konf.", "ΔDice", "p", "r", "p (Holm)"],
         [[k, f"{float(ist[k]['ort_dice_farki_A0a_gore']):+.3f}", p_yaz(ist[k]["p"]),
           f"{float(ist[k]['etki_buyuklugu_r']):.2f}", p_yaz(ist[k]["p_holm"])] for k in sira[1:]],
-        "A0'a karşı eşleştirilmiş Wilcoxon işaretli sıra testleri (n=63 görüntü). Pozitif fark, konfigürasyonun "
-        "A0'dan daha yüksek Dice elde ettiğini gösterir. r = Z/√n.", "tab:istatistik")
+        "A0'a karşı eşleştirilmiş Wilcoxon işaretli sıra testleri (n=63 görüntü). ΔDice: A0'a göre ortalama Dice farkı; pozitif fark, konfigürasyonun "
+        "A0'dan daha yüksek Dice elde ettiğini gösterir. r: etki büyüklüğü (Z/√n).", "tab:istatistik")
 
 
 if __name__ == "__main__":

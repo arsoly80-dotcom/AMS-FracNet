@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Data split of FracAtlas. The official split was used for fracture images; non-fracture images were sampled at random with a fixed seed into non-overlapping groups.}
+\label{tab:veri}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Subset & Fracture (masked) & Non-fracture & Use \\
+\midrule
+Training & 574 & 574 & Model training (non-fracture images only in S configurations) \\
+Validation & 82 & 82 & Best-epoch selection (non-fracture images only in S) \\
+Threshold selection & (validation set) & 100 & Image-level decision threshold (Youden) \\
+Test & 63 & 500 & Final evaluation only \\
+\bottomrule
+\end{tabular}
+\end{table*}
